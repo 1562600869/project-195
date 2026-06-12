@@ -1,0 +1,176 @@
+/* ============================================================
+   navbar.css — Navigation bar with logo, links and a search box
+   Layout is driven entirely by Flexbox; collapse happens at 768px.
+   ============================================================ */
+
+:root {
+  --navbar-height: 64px;
+  --navbar-bg: #1f2933;
+  --navbar-fg: #f5f7fa;
+  --navbar-accent: #3b82f6;
+  --navbar-gap: 1.5rem;
+  --navbar-breakpoint: 768px; /* documented collapse breakpoint */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f0f2f5;
+}
+
+/* ---- Flex container -------------------------------------------------
+   A single horizontal row. `align-items: center` vertically centres
+   every child; `gap` provides consistent spacing without margins.    */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: var(--navbar-gap);
+  height: var(--navbar-height);
+  padding: 0 var(--navbar-gap);
+  background: var(--navbar-bg);
+  color: var(--navbar-fg);
+}
+
+/* ---- .logo ---------------------------------------------------------
+   `flex: 0 0 auto` => never grow, never shrink, size to content.
+   The logo therefore keeps its width while siblings flex around it. */
+.logo {
+  flex: 0 0 auto;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--navbar-fg);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ---- .nav-links ----------------------------------------------------
+   A nested flex row. It takes only the width its content needs
+   (default flex: 0 1 auto), so the search box can claim the rest.   */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--navbar-fg);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover,
+.nav-links a:focus {
+  color: var(--navbar-accent);
+}
+
+/* ---- .search-box ---------------------------------------------------
+   `flex: 1 1 auto` => grows to fill leftover space (capped by
+   max-width). `margin-left: auto` pushes it to the far right when
+   the links don't already consume the row.                          */
+.search-box {
+  display: flex;
+  flex: 1 1 auto;
+  max-width: 360px;
+  margin-left: auto;
+}
+
+.search-box input {
+  flex: 1 1 auto;
+  min-width: 0; /* allow the input to shrink below its content size */
+  height: 38px;
+  padding: 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 6px 0 0 6px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--navbar-accent);
+}
+
+.search-box button {
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 1rem;
+  border: none;
+  border-radius: 0 6px 6px 0;
+  background: var(--navbar-accent);
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background: #2563eb;
+}
+
+/* ---- Hamburger toggle (pure-CSS, no JavaScript) --------------------
+   Hidden on desktop; revealed at the breakpoint. The checkbox state
+   drives the visibility of .nav-links via the sibling combinator.   */
+.nav-toggle-label {
+  display: none;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: auto;
+  cursor: pointer;
+}
+
+.nav-toggle-label span {
+  width: 22px;
+  height: 2px;
+  background: var(--navbar-fg);
+}
+
+/* ============================================================
+   Responsive collapse — breakpoint: 768px (var --navbar-breakpoint)
+   Below this width the inline links collapse behind the toggle and
+   the search box drops to its own full-width row.
+   ============================================================ */
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 0.75rem var(--navbar-gap);
+  }
+
+  /* Show the hamburger; it sits opposite the logo. */
+  .nav-toggle-label {
+    display: flex;
+  }
+
+  /* Collapsed by default: links stack vertically and are hidden. */
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    flex-basis: 100%;
+    gap: 0.5rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease;
+  }
+
+  /* Checkbox checked => expand the stacked links. */
+  .nav-toggle:checked ~ .nav-links {
+    max-height: 320px;
+    margin-top: 0.5rem;
+  }
+
+  /* Search box becomes a full-width row of its own. */
+  .search-box {
+    flex-basis: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+}

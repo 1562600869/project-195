@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar with Search Box — Demo</title>
+  <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+
+  <!--
+    Navbar structure
+    ----------------
+    The #nav-toggle checkbox MUST appear before .nav-links so the pure-CSS
+    sibling combinator (.nav-toggle:checked ~ .nav-links) can reveal the
+    collapsed menu on small screens. No JavaScript required.
+  -->
+  <header class="navbar">
+    <a class="logo" href="#">&#9670; Acme</a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+    <label class="nav-toggle-label" for="nav-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </label>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+
+    <form class="search-box" role="search" onsubmit="return false;">
+      <input type="search" placeholder="Search&hellip;" aria-label="Search">
+      <button type="submit">Search</button>
+    </form>
+  </header>
+
+  <main style="padding: 2rem; max-width: 760px; margin: 0 auto;">
+    <h1>Navbar demo</h1>
+    <p>
+      Resize the browser window below <strong>768px</strong> to see the
+      responsive collapse: the inline links fold behind the hamburger icon
+      and the search box drops onto its own full-width row.
+    </p>
+    <p>
+      All layout is handled by Flexbox. See <code>navbar.css</code> for the
+      implementation and <code>README.md</code> for the full documentation.
+    </p>
+  </main>
+
+</body>
+</html>
